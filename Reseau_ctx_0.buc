@@ -6,4 +6,7 @@
     <org.eventb.core.axiom name="+" org.eventb.core.label="axm2" org.eventb.core.predicate="∀ t1,t2 · (t1 ↦ t2 ∈ Reseau ⇒ t1 ≠ t2)"/>
     <org.eventb.core.axiom name="-" org.eventb.core.label="axm3" org.eventb.core.predicate="Arrets ⊆ TRONCONS"/>
     <org.eventb.core.constant de.prob.symbolic.symbolicAttribute="false" name="." org.eventb.core.identifier="Arrets"/>
+    <org.eventb.core.carrierSet name="/" org.eventb.core.identifier="TRAINS"/>
+    <org.eventb.core.axiom name="0" org.eventb.core.label="axm4" org.eventb.core.predicate="finite(TRAINS)"/>
+    <org.eventb.core.axiom name="1" org.eventb.core.label="axm5" org.eventb.core.predicate="finite(TRONCONS)"/>
 </org.eventb.core.contextFile>
