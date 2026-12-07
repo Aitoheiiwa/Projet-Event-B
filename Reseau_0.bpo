@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<org.eventb.core.poFile org.eventb.core.poStamp="20">
+<org.eventb.core.poFile org.eventb.core.poStamp="26">
     <org.eventb.core.poPredicateSet name="CTXHYP" org.eventb.core.poStamp="20">
         <org.eventb.core.poIdentifier name="TRAINS" org.eventb.core.type="ℙ(TRAINS)"/>
         <org.eventb.core.poIdentifier name="TRONCONS" org.eventb.core.type="ℙ(TRONCONS)"/>
@@ -11,10 +11,11 @@
         <org.eventb.core.poPredicate name="TRONCONW" org.eventb.core.predicate="finite(TRAINS)" org.eventb.core.source="/Projet-Event-B/Reseau_ctx_0.buc|org.eventb.core.contextFile#Reseau_ctx_0|org.eventb.core.axiom#0"/>
         <org.eventb.core.poPredicate name="TRONCONX" org.eventb.core.predicate="finite(TRONCONS)" org.eventb.core.source="/Projet-Event-B/Reseau_ctx_0.buc|org.eventb.core.contextFile#Reseau_ctx_0|org.eventb.core.axiom#1"/>
     </org.eventb.core.poPredicateSet>
-    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="20">
+    <org.eventb.core.poPredicateSet name="ABSHYP" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="21">
         <org.eventb.core.poIdentifier name="position_train" org.eventb.core.type="ℙ(TRAINS×TRONCONS)"/>
+        <org.eventb.core.poIdentifier name="trains" org.eventb.core.type="ℙ(TRAINS)"/>
     </org.eventb.core.poPredicateSet>
-    <org.eventb.core.poSequent name="INITIALISATION/inv2/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="20">
+    <org.eventb.core.poSequent name="INITIALISATION/inv2/INV" org.eventb.core.accurate="true" org.eventb.core.poDesc="Invariant  establishment" org.eventb.core.poStamp="22">
         <org.eventb.core.poPredicateSet name="SEQHYP" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#EVTALLHYPposition_traio"/>
         <org.eventb.core.poPredicate name="SEQHYQ" org.eventb.core.predicate="∀t1⦂TRAINS,t2⦂TRAINS·t1∈dom(∅ ⦂ ℙ(TRAINS×TRONCONS))∧t2∈dom(∅ ⦂ ℙ(TRAINS×TRONCONS))∧(∅ ⦂ ℙ(TRAINS×TRONCONS))[{t1}]=(∅ ⦂ ℙ(TRAINS×TRONCONS))[{t2}]⇒t1=t2" org.eventb.core.source="/Projet-Event-B/Reseau_0.bum|org.eventb.core.machineFile#Reseau_0|org.eventb.core.invariant#,"/>
         <org.eventb.core.poSource name="SEQHYR" org.eventb.core.poRole="DEFAULT" org.eventb.core.source="/Projet-Event-B/Reseau_0.bum|org.eventb.core.machineFile#Reseau_0|org.eventb.core.event#'"/>
@@ -22,13 +23,28 @@
         <org.eventb.core.poSelHint name="SEQHYT" org.eventb.core.poSelHintFst="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poSelHintSnd="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poSequent#INITIALISATION\/inv2\/INV|org.eventb.core.poPredicateSet#SEQHYP"/>
         <org.eventb.core.poSelHint name="SEQHYU" org.eventb.core.poSelHintFst="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#ALLHYP|org.eventb.core.poPredicate#PRD1"/>
     </org.eventb.core.poSequent>
-    <org.eventb.core.poPredicateSet name="EVTIDENTposition_traio" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="20">
+    <org.eventb.core.poPredicateSet name="EVTIDENTposition_traio" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#CTXHYP" org.eventb.core.poStamp="21">
+        <org.eventb.core.poIdentifier name="trains'" org.eventb.core.type="ℙ(TRAINS)"/>
         <org.eventb.core.poIdentifier name="position_train'" org.eventb.core.type="ℙ(TRAINS×TRONCONS)"/>
     </org.eventb.core.poPredicateSet>
-    <org.eventb.core.poPredicateSet name="EVTALLHYPposition_traio" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#EVTIDENTposition_traio" org.eventb.core.poStamp="20"/>
-    <org.eventb.core.poPredicateSet name="EVTALLHYPposition_traip" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="20"/>
-    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="20">
+    <org.eventb.core.poPredicateSet name="EVTALLHYPposition_traio" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#EVTIDENTposition_traio" org.eventb.core.poStamp="21"/>
+    <org.eventb.core.poPredicateSet name="EVTIDENTposition_traip" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="24">
+        <org.eventb.core.poIdentifier name="trains'" org.eventb.core.type="ℙ(TRAINS)"/>
+        <org.eventb.core.poIdentifier name="train" org.eventb.core.type="TRAINS"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPposition_traip" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#EVTIDENTposition_traip" org.eventb.core.poStamp="24">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="train∈TRAINS" org.eventb.core.source="/Projet-Event-B/Reseau_0.bum|org.eventb.core.machineFile#Reseau_0|org.eventb.core.event#+|org.eventb.core.guard#'"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTIDENTposition_traiq" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#ALLHYP" org.eventb.core.poStamp="26">
+        <org.eventb.core.poIdentifier name="trains'" org.eventb.core.type="ℙ(TRAINS)"/>
+        <org.eventb.core.poIdentifier name="train" org.eventb.core.type="TRAINS"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="EVTALLHYPposition_traiq" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#EVTIDENTposition_traiq" org.eventb.core.poStamp="26">
+        <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="train∈trains" org.eventb.core.source="/Projet-Event-B/Reseau_0.bum|org.eventb.core.machineFile#Reseau_0|org.eventb.core.event#\/|org.eventb.core.guard#)"/>
+    </org.eventb.core.poPredicateSet>
+    <org.eventb.core.poPredicateSet name="ALLHYP" org.eventb.core.parentSet="/Projet-Event-B/Reseau_0.bpo|org.eventb.core.poFile#Reseau_0|org.eventb.core.poPredicateSet#ABSHYP" org.eventb.core.poStamp="21">
         <org.eventb.core.poPredicate name="PRD0" org.eventb.core.predicate="position_train∈TRAINS ↔ TRONCONS" org.eventb.core.source="/Projet-Event-B/Reseau_0.bum|org.eventb.core.machineFile#Reseau_0|org.eventb.core.invariant#*"/>
         <org.eventb.core.poPredicate name="PRD1" org.eventb.core.predicate="∀t1⦂TRAINS,t2⦂TRAINS·t1∈dom(position_train)∧t2∈dom(position_train)∧position_train[{t1}]=position_train[{t2}]⇒t1=t2" org.eventb.core.source="/Projet-Event-B/Reseau_0.bum|org.eventb.core.machineFile#Reseau_0|org.eventb.core.invariant#,"/>
+        <org.eventb.core.poPredicate name="PRD2" org.eventb.core.predicate="trains⊆TRAINS" org.eventb.core.source="/Projet-Event-B/Reseau_0.bum|org.eventb.core.machineFile#Reseau_0|org.eventb.core.invariant#."/>
     </org.eventb.core.poPredicateSet>
 </org.eventb.core.poFile>

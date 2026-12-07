@@ -2,10 +2,22 @@
 <org.eventb.core.machineFile org.eventb.core.configuration="org.eventb.core.fwd" version="5">
     <org.eventb.core.event name="'" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="INITIALISATION">
         <org.eventb.core.action name="'" org.eventb.core.assignment="position_train ≔ ∅" org.eventb.core.label="act1"/>
+        <org.eventb.core.action name="(" org.eventb.core.assignment="trains ≔ ∅" org.eventb.core.label="act2"/>
     </org.eventb.core.event>
     <org.eventb.core.seesContext name="(" org.eventb.core.target="Reseau_ctx_0"/>
     <org.eventb.core.variable name=")" org.eventb.core.identifier="position_train"/>
     <org.eventb.core.invariant name="*" org.eventb.core.label="inv1" org.eventb.core.predicate="position_train ∈ TRAINS ↔ TRONCONS"/>
-    <org.eventb.core.event name="+" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="evt1"/>
+    <org.eventb.core.event name="+" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="ajout_train">
+        <org.eventb.core.guard name="'" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ TRAINS"/>
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="train"/>
+        <org.eventb.core.action name=")" org.eventb.core.assignment="trains ≔ trains ∪{ train}" org.eventb.core.label="act1"/>
+    </org.eventb.core.event>
     <org.eventb.core.invariant name="," org.eventb.core.label="inv2" org.eventb.core.predicate="∀ t1, t2 · t1∈ dom(position_train) ∧ t2 ∈  dom(position_train) ∧ position_train[{t1}] = position_train[{t2}] ⇒ t1 = t2"/>
+    <org.eventb.core.variable name="-" org.eventb.core.identifier="trains"/>
+    <org.eventb.core.invariant name="." org.eventb.core.label="inv3" org.eventb.core.predicate="trains ⊆ TRAINS"/>
+    <org.eventb.core.event name="/" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="enlever_train">
+        <org.eventb.core.action name="'" org.eventb.core.assignment="trains ≔ trains ∖ {train}" org.eventb.core.label="act1"/>
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="train"/>
+        <org.eventb.core.guard name=")" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ trains"/>
+    </org.eventb.core.event>
 </org.eventb.core.machineFile>
