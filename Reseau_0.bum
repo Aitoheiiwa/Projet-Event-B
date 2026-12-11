@@ -11,13 +11,47 @@
         <org.eventb.core.guard name="'" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ TRAINS"/>
         <org.eventb.core.parameter name="(" org.eventb.core.identifier="train"/>
         <org.eventb.core.action name=")" org.eventb.core.assignment="trains ≔ trains ∪{ train}" org.eventb.core.label="act1"/>
+        <org.eventb.core.parameter name="*" org.eventb.core.identifier="troncon"/>
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd2" org.eventb.core.predicate="troncon ∈ TRONCONS"/>
+        <org.eventb.core.guard name="," org.eventb.core.label="grd3" org.eventb.core.predicate="troncon ∉ ran(position_train)"/>
+        <org.eventb.core.action name="-" org.eventb.core.assignment="position_train ≔ position_train ∪ {train ↦ troncon}" org.eventb.core.label="act2"/>
+        <org.eventb.core.guard name="." org.eventb.core.label="grd4" org.eventb.core.predicate="train ∉ trains"/>
     </org.eventb.core.event>
-    <org.eventb.core.invariant name="," org.eventb.core.label="inv2" org.eventb.core.predicate="∀ t1, t2 · t1∈ dom(position_train) ∧ t2 ∈  dom(position_train) ∧ position_train[{t1}] = position_train[{t2}] ⇒ t1 = t2"/>
+    <org.eventb.core.invariant name="," org.eventb.core.label="inv2" org.eventb.core.predicate="∀ t1, t2 · t1∈ dom(position_train) ∧ t2 ∈  dom(position_train) ∧ position_train[{t1}] ∩ position_train[{t2}] = ∅ ⇒ ¬(t1 = t2)"/>
     <org.eventb.core.variable name="-" org.eventb.core.identifier="trains"/>
     <org.eventb.core.invariant name="." org.eventb.core.label="inv3" org.eventb.core.predicate="trains ⊆ TRAINS"/>
     <org.eventb.core.event name="/" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="enlever_train">
         <org.eventb.core.action name="'" org.eventb.core.assignment="trains ≔ trains ∖ {train}" org.eventb.core.label="act1"/>
         <org.eventb.core.parameter name="(" org.eventb.core.identifier="train"/>
         <org.eventb.core.guard name=")" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ trains"/>
+        <org.eventb.core.parameter name="*" org.eventb.core.identifier="troncon"/>
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd2" org.eventb.core.predicate="troncon ∈ position_train[{train}]"/>
+        <org.eventb.core.guard name="," org.eventb.core.label="grd3" org.eventb.core.predicate="card(position_train[{train}]) = 1"/>
+        <org.eventb.core.action name="-" org.eventb.core.assignment="position_train ≔ position_train ∖ {train ↦ troncon}" org.eventb.core.label="act2"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="0" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="entrer_troncon">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="train"/>
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="troncon"/>
+        <org.eventb.core.parameter name=")" org.eventb.core.identifier="troncon_train"/>
+        <org.eventb.core.guard name="*" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ trains"/>
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd2" org.eventb.core.predicate="troncon_train ∈ TRONCONS"/>
+        <org.eventb.core.guard name="," org.eventb.core.label="grd3" org.eventb.core.predicate="troncon_train ∈ position_train[{train}]"/>
+        <org.eventb.core.guard name="-" org.eventb.core.label="grd4" org.eventb.core.predicate="troncon ∈ TRONCONS"/>
+        <org.eventb.core.guard name="." org.eventb.core.label="grd5" org.eventb.core.predicate="card(position_train[{train}]) = 1"/>
+        <org.eventb.core.guard name="/" org.eventb.core.label="grd6" org.eventb.core.predicate="troncon_train ↦ troncon  ∈ Reseau"/>
+        <org.eventb.core.action name="0" org.eventb.core.assignment="position_train ≔ position_train ∪ {train ↦ troncon} " org.eventb.core.label="act1"/>
+        <org.eventb.core.guard name="1" org.eventb.core.label="grd7" org.eventb.core.predicate="troncon ∉ ran(position_train)"/>
+    </org.eventb.core.event>
+    <org.eventb.core.event name="1" org.eventb.core.convergence="0" org.eventb.core.extended="false" org.eventb.core.label="sortir_troncon">
+        <org.eventb.core.parameter name="'" org.eventb.core.identifier="train"/>
+        <org.eventb.core.parameter name="(" org.eventb.core.identifier="troncon"/>
+        <org.eventb.core.guard name="*" org.eventb.core.label="grd1" org.eventb.core.predicate="train ∈ trains"/>
+        <org.eventb.core.guard name="+" org.eventb.core.label="grd2" org.eventb.core.predicate="troncon ∈ TRONCONS"/>
+        <org.eventb.core.guard name="," org.eventb.core.label="grd3" org.eventb.core.predicate="card(position_train[{train}]) = 2"/>
+        <org.eventb.core.action name="-" org.eventb.core.assignment="position_train ≔ position_train∖{train ↦ troncon}" org.eventb.core.label="act1"/>
+        <org.eventb.core.guard name="." org.eventb.core.label="grd4" org.eventb.core.predicate="troncon ∈ position_train [{train}]"/>
+        <org.eventb.core.parameter name="/" org.eventb.core.identifier="troncon_train"/>
+        <org.eventb.core.guard name="0" org.eventb.core.label="grd5" org.eventb.core.predicate="troncon_train ∈ position_train [{train}]"/>
+        <org.eventb.core.guard name="1" org.eventb.core.label="grd6" org.eventb.core.predicate="troncon ↦ troncon_train ∈Reseau"/>
     </org.eventb.core.event>
 </org.eventb.core.machineFile>
