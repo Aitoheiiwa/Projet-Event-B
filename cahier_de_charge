@@ -1,0 +1,19 @@
+HYP-01 : Une destination est un arrêt.
+HYP-02 : Une route est une suite ordonnée de tronçons à parcourir par un train.
+HYP-03 : Deux tronçons consécutifs d'une route sont adjacents.
+HYP-04 : Une route peut être complète ou incomplète.
+HYP-05 : Une route complète se termine par le tronçon d'entrée de l'arrêt de destination.
+
+
+
+REQ-01 : Chaque train en circulation possède une destination.
+REQ-02 : La destination d'un train est connue au moment où il quitte son arrêt de départ.
+REQ-03 : Le système de signalisation attribue une route au train.
+REQ-04 : Un train parcourt les tronçons de sa route dans l'ordre défini.
+REQ-05 : Le système peut attribuer une nouvelle route à un train ayant terminé sa route actuelle.
+REQ-06 : Le système peut modifier la route d'un train avant que celui-ci ne l'ait terminée.
+REQ-07 : Un train ayant atteint la fin d'une route incomplète doit attendre l'attribution d'une nouvelle route.
+REQ-08 : Un train qui entre dans le tronçon d'entrée de son arrêt de destination finit par rejoindre cet arrêt.
+
+SAF-01 : Un train ne peut pas entrer dans un tronçon qui n'est pas le prochain tronçon de sa route.
+SAF-02 : Toute nouvelle route attribuée à un train commence par le tronçon qu'il occupe actuellement.
